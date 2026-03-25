@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> CRM - AI Lead Scorer</title>
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons for Premium Icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div class="logo">
+            <i class='bx bxs-analyse'></i>
+            <span>CRM AI</span>
+        </div>
+        <nav>
+            <a href="#" id="nav-leads" class="active"><i class='bx bx-bar-chart-alt-2'></i> Lead Intelligence</a>
+            <a href="#" id="nav-contacts"><i class='bx bx-user-pin'></i> Contacts</a>
+        </nav>
+    </div>
+
+    <main class="dashboard">
+        <!-- LEADS VIEW -->
+        <div id="view-leads">
+            <header>
+                <div class="header-titles">
+                    <h1>AI Priority Engine</h1>
+                    <p>Prioritize your day with predictive intelligence.</p>
+                </div>
+                <div class="header-actions">
+                    <div class="search-bar">
+                        <i class='bx bx-search'></i>
+                        <input type="text" placeholder="Search leads...">
+                    </div>
+                    <button id="export-excel-btn" class="btn-primary"><i class='bx bx-export'></i> Export Excel</button>
+                </div>
+            </header>
+
+            <!-- KPI Cards -->
+            <section class="kpi-section">
+                <div class="kpi-card glass">
+                    <div class="kpi-icon hot"><i class='bx bxs-hot'></i></div>
+                    <div class="kpi-info">
+                        <h3>Hot Leads</h3>
+                        <p id="hot-count">--</p>
+                    </div>
+                </div>
+                <div class="kpi-card glass">
+                    <div class="kpi-icon warm"><i class='bx bx-sun'></i></div>
+                    <div class="kpi-info">
+                        <h3>Warm Leads</h3>
+                        <p id="warm-count">--</p>
+                    </div>
+                </div>
+                <div class="kpi-card glass">
+                    <div class="kpi-icon cold"><i class='bx bx-snowflake'></i></div>
+                    <div class="kpi-info">
+                        <h3>Cold Leads</h3>
+                        <p id="cold-count">--</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Leads Table -->
+            <section class="table-container glass">
+                <div class="table-header">
+                    <h2>Prioritized Lead Queue</h2>
+                    <div class="table-filters">
+                        <button class="filter-btn active">All</button>
+                        <button class="filter-btn">High Priority</button>
+                    </div>
+                </div>
+                
+                <div class="table-wrapper">
+                    <table id="leads-table">
+                        <thead>
+                            <tr>
+                                <th>AI Score</th>
+                                <th>Priority</th>
+                                <th>Lead ID</th>
+                                <th>Full Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Company</th>
+                                <th>Budget</th>
+                                <th>Industry</th>
+                                <th>Sales Rep</th>
+                                <th>Status</th>
+                                <th>Created Date</th>
+                                <th>Last Contact</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- Shimmer loading effect -->
+                            <tr>
+                                <td colspan="14">
+                                    <div class="shimmer-line"></div>
+                                    <div class="shimmer-line"></div>
+                                    <div class="shimmer-line"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- CONTACTS VIEW -->
+        <div id="view-contacts" style="display: none;">
+            <header>
+                <div class="header-titles">
+                    <h1>High Priority Contacts</h1>
+                    <p>Instant access to decision makers that AI marked as "Hot".</p>
+                </div>
+            </header>
+            <section class="contacts-grid" id="contacts-container">
+                <!-- Contacts will be rendered here via JS -->
+            </section>
+        </div>
+    </main>
+
+    <!-- SheetJS for Excel Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,24 @@
+lead_id,created_at,source,company_name,email,mobile_number,emails_sent,contact_attempts,call_touches,is_quick_responder,company_size,industry,country,job_title,website_visits,pages_viewed,time_on_site_sec,email_opens,email_clicks,form_submissions,demo_requested,days_since_first_touch,last_activity_days_ago,num_touchpoints,estimated_deal_size,product_interest,converted
+L-9901,2026-04-10 10:00:00,web,Stark Industries,tony@stark.com,+1 9876543210,12,65,15,True,5000,Technology,US,CEO,85,150,5600,25,18,5,True,30,1,65,250000.0,Enterprise Plan,1
+L-9902,2026-04-12 11:30:00,referral,Wayne Ent,bruce@wayne.com,+1 9988776655,10,55,12,True,4500,Finance,US,Owner,72,120,4400,22,15,4,True,25,0,55,195000.0,Enterprise Plan,1
+L-9903,2026-04-15 09:15:00,ad,Cyberdyne Systems,miles@cyberdyne.org,+1 6655443322,15,50,18,True,2000,Technology,UK,CTO,65,110,4000,20,12,3,True,20,1,50,150000.0,Enterprise Plan,1
+L-9904,2026-04-18 14:00:00,web,Quick Solutions,sara@quick.in,+91 9988001122,8,25,5,True,120,Technology,CA,Founder,18,35,1200,8,4,1,True,8,2,15,15000.0,Startup Bundle,0
+L-9905,2026-04-20 16:45:00,referral,Global Health,hans@global.de,+49 123456789,6,28,4,False,800,Healthcare,DE,Director,25,50,1800,10,6,2,False,12,1,28,45000.0,Startup Bundle,1
+L-9906,2026-04-21 08:00:00,web,Eco Power,claire@eco.co.uk,+44 7766554433,5,15,3,False,300,Energy,UK,Manager,15,25,800,5,3,1,False,10,2,12,18000.0,Startup Bundle,0
+L-9907,2026-04-21 10:00:00,ad,Innovate LLC,mark@innovate.us,+1 5566778899,4,18,6,False,150,Software,US,Director,22,35,1100,6,3,1,False,15,1,18,25000.0,Startup Bundle,0
+L-9908,2026-04-21 11:00:00,web,Medium Corp,klaus@medium.de,+49 998877333,3,14,2,False,400,Manufacturing,DE,Manager,14,28,950,6,3,1,False,18,3,14,35000.0,Startup Bundle,0
+L-9909,2026-04-10 12:00:00,referral,Small Shop,shop@retail.in,+91 8877665544,1,3,1,False,5,Retail,UK,Owner,1,2,50,0,0,0,False,1,5,1,1000.0,Personal Pro,0
+L-9910,2026-04-15 13:00:00,ad,Quiet Bakery,marie@bakery.fr,+33 122334455,1,2,0,False,2,Retail,FR,Manager,0,0,5,0,0,0,False,1,2,0,500.0,Personal Pro,0
+L-9911,2026-04-18 14:00:00,web,Passive Corp,otto@passive.de,+49 667788990,2,4,1,False,10,Manufacturing,DE,Manager,2,4,150,1,0,0,False,5,4,2,2000.0,Personal Pro,0
+L-9912,2026-04-22 09:00:00,direct,Solo Biz,john@solo.us,+1 2233445566,1,2,0,False,1,Service,US,Owner,1,1,30,0,0,0,False,1,0,1,200.0,Personal Pro,0
+L-9913,2026-04-22 09:30:00,web,Testing Co,test@healthcare.ca,+1 4160001122,1,3,1,False,50,Healthcare,CA,Assistant,2,3,120,1,0,0,False,2,1,2,5000.0,Personal Pro,0
+L-9914,2026-04-22 10:00:00,direct,Tiny Store,clerk@tiny.uk,+44 0011223344,0,1,0,False,3,Retail,UK,Clerk,0,0,10,0,0,0,False,1,1,1,100.0,Personal Pro,0
+L-9915,2026-04-22 10:30:00,web,Old Corp,admin@old.com,+1 9988770011,1,2,0,False,2000,Insurance,US,Admin,1,1,60,0,0,0,False,1,10,1,5000.0,Personal Pro,0
+L-9916,2026-04-22 11:00:00,ad,Ghost Co,founder@ghost.us,+1 0001112222,0,0,0,False,1,Tech,US,Founder,0,0,1,0,0,0,False,1,0,0,100.0,Personal Pro,0
+L-9917,2026-04-22 11:30:00,web,Lurker Inc,manager@lurker.co.uk,+44 1122334455,1,3,1,False,100,Media,UK,Manager,3,5,200,1,0,0,False,3,2,3,2000.0,Personal Pro,0
+L-9918,2026-04-22 12:00:00,direct,Random Biz,owner@random.fr,+33 998877665,1,2,0,False,5,Retail,FR,Owner,1,2,40,0,0,0,False,1,1,1,1000.0,Personal Pro,0
+L-9919,2026-04-22 12:30:00,web,Inertia LTD,manager@inertia.de,+49 887766554,1,2,1,False,50,Legal,DE,Manager,2,4,100,1,0,0,False,4,3,2,3000.0,Personal Pro,0
+L-9920,2026-04-22 13:00:00,ad,Cold Start,student@edu.ca,+1 6130001122,0,1,0,False,10,Edu,CA,Student,1,1,30,0,0,0,False,1,1,1,100.0,Personal Pro,0
+L-9921,2026-04-22 13:30:00,web,Just Looking,designer@art.uk,+44 2233445566,1,2,1,False,20,Art,UK,Designer,2,3,150,1,0,0,False,5,5,2,4000.0,Personal Pro,0
+L-9922,2026-04-22 14:00:00,direct,Placeholder,ceo@placeholder.us,+1 1112223333,0,1,0,False,1,Other,US,CEO,0,0,5,0,0,0,False,1,1,1,500.0,Personal Pro,0
+L-9923,2026-04-22 14:30:00,web,No Intent,owner@nointent.de,+49 0011223344,0,1,0,False,10,Retail,DE,Owner,1,1,20,0,0,0,False,2,1,1,100.0,Personal Pro,0

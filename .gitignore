@@ -1,5 +1,10 @@
-venv/
 __pycache__/
-*.pkl
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
 .env
+.venv/
+env/
+venv/
+node_modules/
 .DS_Store

@@ -17,10 +17,11 @@
     <div class="sidebar">
         <div class="logo">
             <i class='bx bxs-analyse'></i>
-            <span>CRM AI</span>
+            <span>Lead AI</span>
         </div>
         <nav>
             <a href="#" id="nav-leads" class="active"><i class='bx bx-bar-chart-alt-2'></i> Lead Intelligence</a>
+            <a href="#" id="nav-analytics"><i class='bx bx-pie-chart-alt-2'></i> Analytics</a>
             <a href="#" id="nav-contacts"><i class='bx bx-user-pin'></i> Contacts</a>
         </nav>
     </div>
@@ -31,35 +32,36 @@
             <header>
                 <div class="header-titles">
                     <h1>AI Priority Engine</h1>
-                    <p>Prioritize your day with predictive intelligence.</p>
+                    <p>Upload your lead dataset to get predictive priority scores.</p>
                 </div>
                 <div class="header-actions">
-                    <div class="search-bar">
+                    <div class="search-container glass">
                         <i class='bx bx-search'></i>
-                        <input type="text" placeholder="Search leads...">
+                        <input type="text" id="global-search" placeholder="Search Company, Industry, Priority...">
                     </div>
-                    <button id="export-excel-btn" class="btn-primary"><i class='bx bx-export'></i> Export Excel</button>
+                    <div class="upload-container">
+                        <input type="file" id="csv-upload" accept=".csv" style="display: none;">
+                        <button id="upload-btn" class="btn-primary"><i class='bx bx-cloud-upload'></i> Upload CSV</button>
+                    </div>
+                    <button id="export-excel-btn" class="btn-primary" style="display: none;"><i class='bx bx-export'></i> Export</button>
                 </div>
             </header>
 
             <!-- KPI Cards -->
             <section class="kpi-section">
                 <div class="kpi-card glass">
-                    <div class="kpi-icon hot"><i class='bx bxs-hot'></i></div>
                     <div class="kpi-info">
                         <h3>Hot Leads</h3>
                         <p id="hot-count">--</p>
                     </div>
                 </div>
                 <div class="kpi-card glass">
-                    <div class="kpi-icon warm"><i class='bx bx-sun'></i></div>
                     <div class="kpi-info">
                         <h3>Warm Leads</h3>
                         <p id="warm-count">--</p>
                     </div>
                 </div>
                 <div class="kpi-card glass">
-                    <div class="kpi-icon cold"><i class='bx bx-snowflake'></i></div>
                     <div class="kpi-info">
                         <h3>Cold Leads</h3>
                         <p id="cold-count">--</p>
@@ -72,38 +74,44 @@
                 <div class="table-header">
                     <h2>Prioritized Lead Queue</h2>
                     <div class="table-filters">
-                        <button class="filter-btn active">All</button>
-                        <button class="filter-btn">High Priority</button>
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="hot">Hot Leads</button>
+                        <button class="filter-btn" data-filter="warm">Warm Leads</button>
+                        <button class="filter-btn" data-filter="cold">Cold Leads</button>
                     </div>
                 </div>
-                
+
                 <div class="table-wrapper">
                     <table id="leads-table">
                         <thead>
                             <tr>
                                 <th>AI Score</th>
                                 <th>Priority</th>
-                                <th>Lead ID</th>
-                                <th>Full Name</th>
-                                <th>Email</th>
+                                <th>Lead Email</th>
                                 <th>Phone</th>
                                 <th>Company</th>
-                                <th>Budget</th>
                                 <th>Industry</th>
-                                <th>Sales Rep</th>
-                                <th>Status</th>
-                                <th>Created Date</th>
-                                <th>Last Contact</th>
+                                <th>Country</th>
+                                <th>Job Title</th>
+                                <th>Visits</th>
+                                <th>Pages</th>
+                                <th>Demo?</th>
+                                <th>Touchpoints</th>
+                                <th>Deal Size</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
                         <tbody id="table-body">
-                            <!-- Shimmer loading effect -->
-                            <tr>
-                                <td colspan="14">
-                                    <div class="shimmer-line"></div>
-                                    <div class="shimmer-line"></div>
-                                    <div class="shimmer-line"></div>
+                            <!-- Waiting for upload state -->
+                            <tr id="empty-state">
+                                <td colspan="14" style="text-align: center; padding: 100px 0;">
+                                    <div class="empty-icon"
+                                        style="font-size: 48px; color: var(--text-secondary); margin-bottom: 16px;">
+                                        <i class='bx bx-file-blank'></i>
+                                    </div>
+                                    <h3 style="color: var(--text-secondary); font-weight: 500;">No Data Loaded</h3>
+                                    <p style="color: var(--text-secondary); opacity: 0.7;">Please upload a CSV file to
+                                        begin the AI scoring process.</p>
                                 </td>
                             </tr>
                         </tbody>
@@ -124,10 +132,60 @@
                 <!-- Contacts will be rendered here via JS -->
             </section>
         </div>
+
+        <!-- ANALYTICS VIEW -->
+        <div id="view-analytics" style="display: none;">
+            <header>
+                <div class="header-titles">
+                    <h1>Graphical Analysis</h1>
+                    <p>Actionable visual breakdown of AI predictions and business impact.</p>
+                </div>
+            </header>
+            <section class="chart-section"
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 30px;">
+
+                <div class="kpi-card glass" style="padding: 20px; align-items: start; flex-direction: column;">
+                    <h3 style="margin-bottom: 5px; font-weight: 500;">Priority Breakdown</h3>
+                    <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 15px;">Volume of leads in
+                        each AI priority tier</p>
+                    <div style="height: 300px; width: 100%; position: relative;">
+                        <canvas id="priorityChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="kpi-card glass" style="padding: 20px; align-items: start; flex-direction: column;">
+                    <h3 style="margin-bottom: 5px; font-weight: 500;">Revenue Potential by Priority</h3>
+                    <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 15px;">Total pipeline value
+                        ($ budget) stored in each tier</p>
+                    <div style="height: 300px; width: 100%; position: relative;">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="kpi-card glass" style="padding: 20px; align-items: start; flex-direction: column;">
+                    <h3 style="margin-bottom: 5px; font-weight: 500;">Call Duration vs Priority</h3>
+                    <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 15px;">Average total call
+                        minutes expected for Hot vs Cold</p>
+                    <div style="height: 300px; width: 100%; position: relative;">
+                        <canvas id="callDurationChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="kpi-card glass" style="padding: 20px; align-items: start; flex-direction: column;">
+                    <h3 style="margin-bottom: 5px; font-weight: 500;">Top Industries by Conversion Likelihood</h3>
+                    <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 15px;">Average AI score
+                        ranked by Industry vertical</p>
+                    <div style="height: 300px; width: 100%; position: relative;">
+                        <canvas id="industryChart"></canvas>
+                    </div>
+                </div>
+
+            </section>
+        </div>
     </main>
 
-    <!-- SheetJS for Excel Export -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="/static/script.js"></script>
 </body>
 
